@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أسناني - منصة طلاب الأسنان</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f4f4;
+        }
+        
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 5px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .sections {
+            display: flex;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .section {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+        }
+        
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+        
+        .section p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+            text-align: right;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .form-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .dashboard-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .option-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .option-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .option-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .grid-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .item-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .item-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .item-image {
+            width: 100%;
+            height: 200px;
+            background-color: #ecf0f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+        }
+        
+        .item-info {
+            padding: 15px;
+        }
+        
+        .item-info h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .item-price {
+            font-size: 1.3em;
+            color: #27ae60;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .stars {
+            color: #f39c12;
+            margin-bottom: 10px;
+        }
+        
+        .bio {
+            background: #ecf0f1;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            color: #555;
+        }
+        
+        .contact-btn {
+            background-color: #27ae60;
+            width: 100%;
+            padding: 10px;
+        }
+        
+        .contact-btn:hover {
+            background-color: #229954;
+        }
+        
+        .back-btn {
+            background-color: #95a5a6;
+            margin-bottom: 20px;
+        }
+        
+        .back-btn:hover {
+            background-color: #7f8c8d;
+        }
+        
+        .gender-badge {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-bottom: 10px;
+        }
+        
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffc107;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🦷 أسناني</h1>
+        <p>منصة طلاب طب الأسنان في الأردن</p>
+    </header>
+    
+    <div class="container">
+        
+        <!-- الصفحة الرئيسية -->
+        <div id="home" class="page active">
+            <div class="sections">
+                <div class="section" onclick="showPage('studentRegister')">
+                    <h2>👨‍🎓 طالب طب أسنان؟</h2>
+                    <p>بيع أدوات، قدم خدمات، وتقيح مرضى</p>
+                    <button class="btn">تسجيل طالب</button>
+                </div>
+                
+                <div class="section" onclick="showPage('patientRegister')">
+                    <h2>🏥 مريض؟</h2>
+                    <p>ابحث عن طالب متخصص لحالتك</p>
+                    <button class="btn">تسجيل مريض</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- تسجيل الطالب -->
+        <div id="studentRegister" class="page">
+            <button class="btn back-btn" onclick="showPage('home')">← رجوع</button>
+            <div class="form-section">
+                <h2>تسجيل طالب جديد</h2>
+                <form onsubmit="registerStudent(event)">
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" id="studentName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني الجامعي</label>
+                        <input type="email" id="studentEmail" placeholder="name@just.edu.jo" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الرقم الجامعي</label>
+                        <input type="text" id="studentId" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الجنس</label>
+                        <select id="studentGender" required>
+                            <option value="">اختر</option>
+                            <option value="ذكر">ذكر</option>
+                            <option value="أنثى">أنثى</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>السنة الدراسية</label>
+                        <select id="studentYear" required>
+                            <option value="">اختر السنة</option>
+                            <option value="2">السنة الثانية</option>
+                            <option value="3">السنة الثالثة</option>
+                            <option value="4">السنة الرابعة</option>
+                            <option value="5">السنة الخامسة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الهاتف</label>
+                        <input type="tel" id="studentPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>السيرة الذاتية (100 حرف على الأقل)</label>
+                        <textarea id="studentBio" required placeholder="اكتب عن نفسك..."></textarea>
+                        <small id="bioCounter" style="color: #7f8c8d;">0/100</small>
+                    </div>
+                    <button type="submit" class="btn">تسجيل</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Dashboard الطالب -->
+        <div id="studentDashboard" class="page">
+            <button class="btn back-btn" onclick="showPage('home')">← خروج</button>
+            <h2>مرحباً بك في لوحة التحكم</h2>
+            <div id="warningMessage"></div>
+            <div class="dashboard-options" id="dashboardOptions"></div>
+        </div>
+        
+        <!-- معالج (تقديم خدمات) -->
+        <div id="therapistPage" class="page">
+            <button class="btn back-btn" onclick="showPage('studentDashboard')">← رجوع</button>
+            <h2>👨‍⚕️ أنا معالج</h2>
+            <div style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                <h3 id="therapistName">اسمك</h3>
+                <div class="gender-badge" id="therapistGenderBadge">ذكر</div>
+                <div class="bio" id="therapistBio">سيرتك الذاتية</div>
+                <div class="stars" id="therapistRating">⭐ لم يتم تقييمه بعد</div>
+            </div>
+        </div>
+        
+        <!-- بيع الأدوات -->
+        <div id="sellToolsPage" class="page">
+            <button class="btn back-btn" onclick="showPage('studentDashboard')">← رجوع</button>
+            <h2>🛒 بيع الأدوات</h2>
+            
+            <div class="form-section">
+                <h3>أضف أداة جديدة</h3>
+                <form onsubmit="addTool(event)">
+                    <div class="form-group">
+                        <label>اسم الأداة</label>
+                        <input type="text" id="toolName" required placeholder="مثال: قاطع الأسنان">
+                    </div>
+                    <div class="form-group">
+                        <label>السنة التي تتبع لها</label>
+                        <select id="toolYear" required onchange="showToolNameInput()">
+                            <option value="">اختر</option>
+                            <option value="ثانية">أدوات السنة الثانية</option>
+                            <option value="ثالثة">أدوات السنة الثالثة</option>
+                            <option value="متفرقة">أدوات متفرقة</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="customToolNameGroup" style="display: none;">
+                        <label>اسم الأداة المتفرقة</label>
+                        <input type="text" id="customToolName" placeholder="أدخل اسم الأداة">
+                    </div>
+                    <div class="form-group">
+                        <label>السعر (بالدينار)</label>
+                        <input type="number" id="toolPrice" required placeholder="30">
+                    </div>
+                    <div class="form-group">
+                        <label>رفع صورة الأداة (ضروري)</label>
+                        <input type="file" id="toolImage" accept="image/*" required>
+                    </div>
+                    <div class="form-group">
+                        <label>وصف الأداة</label>
+                        <textarea id="toolDesc" placeholder="وصف حالة الأداة..."></textarea>
+                    </div>
+                    <button type="submit" class="btn">إضافة الأداة</button>
+                </form>
+            </div>
+            
+            <h3 style="margin-top: 40px; margin-bottom: 20px;">الأدوات المعروضة للبيع</h3>
+            <div id="toolsList" class="grid-items"></div>
+        </div>
+        
+        <!-- شراء الأدوات -->
+        <div id="buyToolsPage" class="page">
+            <button class="btn back-btn" onclick="showPage('studentDashboard')">← رجوع</button>
+            <h2>🔍 شراء الأدوات</h2>
+            
+            <div class="search-box">
+                <div class="form-group">
+                    <label>اختر نوع الأدوات</label>
+                    <select id="toolTypeFilter" onchange="handleToolTypeChange()">
+                        <option value="">الكل</option>
+                        <option value="ثانية">أدوات السنة الثانية</option>
+                        <option value="ثالثة">أدوات السنة الثالثة</option>
+                        <option value="متفرقة">أدوات متفرقة</option>
+                    </select>
+                </div>
+                <div class="form-group" id="customSearchGroup" style="display: none;">
+                    <label>ابحث عن اسم الأداة</label>
+                    <input type="text" id="customToolSearch" placeholder="ابحث..." onkeyup="filterTools()">
+                </div>
+                <div class="form-group">
+                    <label>جنس البائع</label>
+                    <select id="buyGenderFilter" onchange="filterTools()">
+                        <option value="">الكل</option>
+                        <option value="ذكر">ذكر فقط</option>
+                        <option value="أنثى">أنثى فقط</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="filteredToolsList" class="grid-items"></div>
+        </div>
+        
+        <!-- تسجيل المريض -->
+        <div id="patientRegister" class="page">
+            <button class="btn back-btn" onclick="showPage('home')">← رجوع</button>
+            <div class="form-section">
+                <h2>تسجيل مريض جديد</h2>
+                <form onsubmit="registerPatient(event)">
+                    <div class="form-group">
+                        <label>الاسم (اختياري)</label>
+                        <input type="text" id="patientName">
+                    </div>
+                    <div class="form-group">
+                        <label>الجنس</label>
+                        <select id="patientGender" required>
+                            <option value="">اختر</option>
+                            <option value="أنثى">أنثى</option>
+                            <option value="ذكر">ذكر</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="patientEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الهاتف</label>
+                        <input type="tel" id="patientPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رفع صورة المشكلة</label>
+                        <input type="file" id="patientImage" accept="image/*" required>
+                    </div>
+                    <div class="form-group">
+                        <label>وصف حالتك (بدون تحديد النوع)</label>
+                        <textarea id="patientDescription" required placeholder="اوصف ما تشعر به..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>التزامك بالعلاج</label>
+                        <select id="patientCommitment" required>
+                            <option value="">اختر</option>
+                            <option value="منخفضة">منخفضة</option>
+                            <option value="متوسطة">متوسطة</option>
+                            <option value="عالية">عالية</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>تفضيلك في المعالج</label>
+                        <select id="therapistGenderPreference" required>
+                            <option value="">عادي (أي جنس)</option>
+                            <option value="ذكر">ذكر فقط</option>
+                            <option value="أنثى">أنثى فقط</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn">تسجيل</button>
+                </form>
+            </div>
+        </div>
+        
+    </div>
+    
+    <footer>
+        <p>&copy; 2026 أسناني. جميع الحقوق محفوظة.</p>
+    </footer>
+    
+    <script>
+        let currentStudent = null;
+        let allTools = [];
+        let allPatients = [];
+        
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+        
+        document.getElementById('studentBio')?.addEventListener('input', function() {
+            document.getElementById('bioCounter').innerText = this.value.length + '/100';
+        });
+        
+        function registerStudent(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('studentName').value;
+            const email = document.getElementById('studentEmail').value;
+            const bio = document.getElementById('studentBio').value;
+            const gender = document.getElementById('studentGender').value;
+            const phone = document.getElementById('studentPhone').value;
+            const year = document.getElementById('studentYear').value;
+            
+            if (bio.length < 100) {
+                alert('السيرة الذاتية يجب أن تكون 100 حرف على الأقل!');
+                return;
+            }
+            
+            currentStudent = {
+                id: Date.now(),
+                name,
+                email,
+                bio,
+                gender,
+                phone,
+                year,
+                rating: 0,
+                reviews: 0
+            };
+            
+            let options = ['بيع أدوات', 'شراء أدوات'];
+            
+            // اضافة خيار المعالج فقط للسنة الرابعة والخامسة
+            if (year === '4' || year === '5') {
+                options.unshift('معالج (تقديم خدمات)');
+            }
+            
+            const warningMsg = year < 4 ? '<div class="warning">ملاحظة: يمكنك تقديم خدمات المعالج من السنة الرابعة فما فوق</div>' : '';
+            document.getElementById('warningMessage').innerHTML = warningMsg;
+            
+            const dashboardHTML = options.map(option => `
+                <div class="option-card">
+                    <h3>${option}</h3>
+                    <button class="btn" onclick="handleStudentOption('${option}')">دخول</button>
+                </div>
+            `).join('');
+            
+            document.getElementById('dashboardOptions').innerHTML = dashboardHTML;
+            showPage('studentDashboard');
+        }
+        
+        function handleStudentOption(option) {
+            if (option === 'معالج (تقديم خدمات)') {
+                showTherapistPage();
+            } else if (option === 'بيع أدوات') {
+                showPage('sellToolsPage');
+                displayTools();
+            } else if (option === 'شراء أدوات') {
+                showPage('buyToolsPage');
+                displayAllTools();
+            }
+        }
+        
+        function showTherapistPage() {
+            if (!currentStudent) return;
+            
+            document.getElementById('therapistName').innerText = currentStudent.name;
+            document.getElementById('therapistBio').innerText = currentStudent.bio;
+            document.getElementById('therapistGenderBadge').innerText = currentStudent.gender;
+            
+            const avgRating = currentStudent.reviews > 0 ? (currentStudent.rating / currentStudent.reviews).toFixed(1) : 0;
+            document.getElementById('therapistRating').innerText = `⭐ ${avgRating} (${currentStudent.reviews} تقييمات)`;
+            
+            showPage('therapistPage');
+        }
+        
+        function showToolNameInput() {
+            const year = document.getElementById('toolYear').value;
+            const customGroup = document.getElementById('customToolNameGroup');
+            
+            if (year === 'متفرقة') {
+                customGroup.style.display = 'block';
+            } else {
+                customGroup.style.display = 'none';
+            }
+        }
+        
+        function addTool(event) {
+            event.preventDefault();
+            
+            if (!currentStudent) {
+                alert('يجب تسجيل الدخول أولاً!');
+                return;
+            }
+            
+            let toolName = document.getElementById('toolName').value;
+            const year = document.getElementById('toolYear').value;
+            
+            // إذا كانت متفرقة، استخدم الاسم المكتوب
+            if (year === 'متفرقة') {
+                const customName = document.getElementById('customToolName').value;
+                if (!customName) {
+                    alert('يجب كتابة اسم الأداة المتفرقة!');
+                    return;
+                }
+                toolName = customName;
+            }
+            
+            const tool = {
+                id: Date.now(),
+                name: toolName,
+                price: document.getElementById('toolPrice').value,
+                year: year,
+                description: document.getElementById('toolDesc').value,
+                seller: currentStudent.name,
+                sellerGender: currentStudent.gender,
+                sellerPhone: currentStudent.phone,
+                rating: 0,
+                reviews: 0,
+                hasImage: true
+            };
+            
+            allTools.push(tool);
+            displayTools();
+            event.target.reset();
+            document.getElementById('customToolNameGroup').style.display = 'none';
+            alert('تم إضافة الأداة بنجاح! ✅');
+        }
+        
+        function displayTools() {
+            const toolsList = document.getElementById('toolsList');
+            const myTools = allTools.filter(t => t.seller === currentStudent.name);
+            
+            if (myTools.length === 0) {
+                toolsList.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">لم تضف أدوات حتى الآن</p>';
+                return;
+            }
+            
+            toolsList.innerHTML = myTools.map(tool => `
+                <div class="item-card">
+                    <div class="item-image">🔧</div>
+                    <div class="item-info">
+                        <h4>${tool.name}</h4>
+                        <div class="item-price">${tool.price} د.أ</div>
+                        <p style="font-size: 0.85em; margin-bottom: 5px;">النوع: ${tool.year}</p>
+                        ${tool.description ? `<p style="font-size: 0.85em; margin-bottom: 10px;">${tool.description}</p>` : ''}
+                        <div class="stars">⭐ ${tool.reviews > 0 ? (tool.rating/tool.reviews).toFixed(1) : 'لم يتم تقييمها'}</div>
+                        <button class="btn contact-btn" onclick="contactSeller('${tool.sellerPhone}')">اتصل</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function handleToolTypeChange() {
+            const type = document.getElementById('toolTypeFilter').value;
+            const customSearchGroup = document.getElementById('customSearchGroup');
+            
+            if (type === 'متفرقة') {
+                customSearchGroup.style.display = 'block';
+            } else {
+                customSearchGroup.style.display = 'none';
+                document.getElementById('customToolSearch').value = '';
+            }
+            
+            filterTools();
+        }
+        
+        function displayAllTools() {
+            filterTools();
+        }
+        
+        function filterTools() {
+            const typeFilter = document.getElementById('toolTypeFilter').value;
+            const customSearch = document.getElementById('customToolSearch').value.toLowerCase();
+            const genderFilter = document.getElementById('buyGenderFilter').value;
+            
+            let filtered = allTools;
+            
+            if (typeFilter) {
+                filtered = filtered.filter(t => t.year === typeFilter);
+            }
+            
+            if (typeFilter === 'متفرقة' && customSearch) {
+                filtered = filtered.filter(t => t.name.toLowerCase().includes(customSearch));
+            }
+            
+            if (genderFilter) {
+                filtered = filtered.filter(t => t.sellerGender === genderFilter);
+            }
+            
+            const toolsList = document.getElementById('filteredToolsList');
+            
+            if (filtered.length === 0) {
+                toolsList.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">لا توجد أدوات مطابقة</p>';
+                return;
+            }
+            
+            toolsList.innerHTML = filtered.map(tool => `
+                <div class="item-card">
+                    <div class="item-image">🔧</div>
+                    <div class="item-info">
+                        <h4>${tool.name}</h4>
+                        <p style="font-size: 0.85em;">من: <strong>${tool.seller}</strong> (${tool.sellerGender})</p>
+                        <div class="item-price">${tool.price} د.أ</div>
+                        <p style="font-size: 0.85em; margin-bottom: 10px;">النوع: ${tool.year}</p>
+                        ${tool.description ? `<p style="font-size: 0.85em; margin-bottom: 10px;">${tool.description}</p>` : ''}
+                        <div class="stars">⭐ ${tool.reviews > 0 ? (tool.rating/tool.reviews).toFixed(1) : 'لم يتم تقييمها'}</div>
+                        <button class="btn contact-btn" onclick="contactSeller('${tool.sellerPhone}')">اتصل بـ ${tool.seller}</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function registerPatient(event) {
+            event.preventDefault();
+            
+            const patient = {
+                id: Date.now(),
+                name: document.getElementById('patientName').value || 'مريض',
+                gender: document.getElementById('patientGender').value,
+                email: document.getElementById('patientEmail').value,
+                phone: document.getElementById('patientPhone').value,
+                description: document.getElementById('patientDescription').value,
+                commitment: document.getElementById('patientCommitment').value,
+                therapistGenderPreference: document.getElementById('therapistGenderPreference').value,
+                hasImage: true,
+                rating: 0,
+                reviews: 0
+            };
+            
+            allPatients.push(patient);
+            alert('تم التسجيل بنجاح! سيتم البحث عن طالب متخصص لك. ✅');
+            showPage('home');
+        }
+        
+        function contactSeller(phone) {
+            alert('📞 رقم التواصل: ' + phone + '\n\nيمكنك التواصل عبر WhatsApp أو الاتصال المباشر');
+        }
+    </script>
+</body>
+</html>
