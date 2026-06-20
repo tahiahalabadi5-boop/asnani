@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>أسناني - منصة طلاب الأسنان</title>
+    <title>أسناني - منصة طلاب الأسنان في الأردن</title>
     <style>
         * {
             margin: 0;
@@ -113,6 +113,7 @@
             border: 1px solid #bdc3c7;
             border-radius: 5px;
             font-size: 1em;
+            font-family: Arial;
         }
         
         .form-group textarea {
@@ -241,11 +242,31 @@
             margin-bottom: 10px;
         }
         
+        .university-badge {
+            display: inline-block;
+            background-color: #e74c3c;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8em;
+            margin-bottom: 10px;
+            margin-left: 5px;
+        }
+        
         .search-box {
             background: white;
             padding: 20px;
             border-radius: 10px;
             margin-bottom: 20px;
+        }
+        
+        .email-display {
+            background-color: #ecf0f1;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 5px;
+            font-weight: bold;
+            color: #2c3e50;
         }
         
         footer {
@@ -273,13 +294,12 @@
     </header>
     
     <div class="container">
-        
         <!-- الصفحة الرئيسية -->
         <div id="home" class="page active">
             <div class="sections">
                 <div class="section" onclick="showPage('studentRegister')">
                     <h2>👨‍🎓 طالب طب أسنان؟</h2>
-                    <p>بيع أدوات، قدم خدمات، وتقيح مرضى</p>
+                    <p>بيع أدوات، قدم خدمات، وتقيم مرضى</p>
                     <button class="btn">تسجيل طالب</button>
                 </div>
                 
@@ -302,8 +322,23 @@
                         <input type="text" id="studentName" required>
                     </div>
                     <div class="form-group">
+                        <label>الجامعة</label>
+                        <select id="studentUniversity" required onchange="updateUniversityEmail()">
+                            <option value="">اختر جامعتك</option>
+                            <option value="JUST">جامعة العلوم والتكنولوجيا (JUST) - إربد</option>
+                            <option value="Yarmouk">جامعة اليرموك - إربد</option>
+                            <option value="JU">الجامعة الأردنية - عمّان</option>
+                            <option value="Hashemite">الجامعة الهاشمية - الزرقاء</option>
+                            <option value="Mutah">جامعة مؤتة - الكرك</option>
+                            <option value="TechU">جامعة التكنولوجيا - إربد</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
                         <label>البريد الإلكتروني الجامعي</label>
-                        <input type="email" id="studentEmail" placeholder="name@just.edu.jo" required>
+                        <input type="text" id="studentEmailPrefix" placeholder="name" required>
+                        <div class="email-display">
+                            <span id="emailDisplay">أكملك الايميل الجامعي</span>
+                        </div>
                     </div>
                     <div class="form-group">
                         <label>الرقم الجامعي</label>
@@ -345,16 +380,20 @@
         <div id="studentDashboard" class="page">
             <button class="btn back-btn" onclick="showPage('home')">← خروج</button>
             <h2>مرحباً بك في لوحة التحكم</h2>
+            <div style="background: white; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                <div class="university-badge" id="studentUniversityBadge">الجامعة</div>
+            </div>
             <div id="warningMessage"></div>
             <div class="dashboard-options" id="dashboardOptions"></div>
         </div>
         
-        <!-- معالج (تقديم خدمات) -->
+        <!-- معالج -->
         <div id="therapistPage" class="page">
             <button class="btn back-btn" onclick="showPage('studentDashboard')">← رجوع</button>
             <h2>👨‍⚕️ أنا معالج</h2>
             <div style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
                 <h3 id="therapistName">اسمك</h3>
+                <div class="university-badge" id="therapistUniversityBadge">الجامعة</div>
                 <div class="gender-badge" id="therapistGenderBadge">ذكر</div>
                 <div class="bio" id="therapistBio">سيرتك الذاتية</div>
                 <div class="stars" id="therapistRating">⭐ لم يتم تقييمه بعد</div>
@@ -413,6 +452,18 @@
             
             <div class="search-box">
                 <div class="form-group">
+                    <label>اختر جامعة البائع</label>
+                    <select id="buyUniversityFilter" onchange="filterTools()">
+                        <option value="">جميع الجامعات</option>
+                        <option value="JUST">جامعة العلوم والتكنولوجيا (JUST) - إربد</option>
+                        <option value="Yarmouk">جامعة اليرموك - إربد</option>
+                        <option value="JU">الجامعة الأردنية - عمّان</option>
+                        <option value="Hashemite">الجامعة الهاشمية - الزرقاء</option>
+                        <option value="Mutah">جامعة مؤتة - الكرك</option>
+                        <option value="TechU">جامعة التكنولوجيا - إربد</option>
+                    </select>
+                </div>
+                <div class="form-group">
                     <label>اختر نوع الأدوات</label>
                     <select id="toolTypeFilter" onchange="handleToolTypeChange()">
                         <option value="">الكل</option>
@@ -457,6 +508,18 @@
                         </select>
                     </div>
                     <div class="form-group">
+                        <label>أي جامعة تفضل التعالج فيها؟</label>
+                        <select id="patientUniversity" required>
+                            <option value="">اختر جامعة</option>
+                            <option value="JUST">جامعة العلوم والتكنولوجيا (JUST) - إربد</option>
+                            <option value="Yarmouk">جامعة اليرموك - إربد</option>
+                            <option value="JU">الجامعة الأردنية - عمّان</option>
+                            <option value="Hashemite">الجامعة الهاشمية - الزرقاء</option>
+                            <option value="Mutah">جامعة مؤتة - الكرك</option>
+                            <option value="TechU">جامعة التكنولوجيا - إربد</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
                         <label>البريد الإلكتروني</label>
                         <input type="email" id="patientEmail" required>
                     </div>
@@ -469,7 +532,7 @@
                         <input type="file" id="patientImage" accept="image/*" required>
                     </div>
                     <div class="form-group">
-                        <label>وصف حالتك (بدون تحديد النوع)</label>
+                        <label>وصف حالتك</label>
                         <textarea id="patientDescription" required placeholder="اوصف ما تشعر به..."></textarea>
                     </div>
                     <div class="form-group">
@@ -493,7 +556,6 @@
                 </form>
             </div>
         </div>
-        
     </div>
     
     <footer>
@@ -501,6 +563,15 @@
     </footer>
     
     <script>
+        const universities = {
+            'JUST': { name: 'جامعة العلوم والتكنولوجيا (JUST) - إربد', domain: '@just.edu.jo' },
+            'Yarmouk': { name: 'جامعة اليرموك - إربد', domain: '@yu.edu.jo' },
+            'JU': { name: 'الجامعة الأردنية - عمّان', domain: '@ju.edu.jo' },
+            'Hashemite': { name: 'الجامعة الهاشمية - الزرقاء', domain: '@hu.edu.jo' },
+            'Mutah': { name: 'جامعة مؤتة - الكرك', domain: '@mutah.edu.jo' },
+            'TechU': { name: 'جامعة التكنولوجيا - إربد', domain: '@tju.edu.jo' }
+        };
+        
         let currentStudent = null;
         let allTools = [];
         let allPatients = [];
@@ -509,7 +580,23 @@
             const pages = document.querySelectorAll('.page');
             pages.forEach(page => page.classList.remove('active'));
             document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
         }
+        
+        function updateUniversityEmail() {
+            const selectedUniv = document.getElementById('studentUniversity').value;
+            const emailPrefix = document.getElementById('studentEmailPrefix').value;
+            
+            if (selectedUniv && universities[selectedUniv]) {
+                const fullEmail = emailPrefix + universities[selectedUniv].domain;
+                document.getElementById('emailDisplay').innerText = fullEmail;
+            } else {
+                document.getElementById('emailDisplay').innerText = 'أكملك الايميل الجامعي';
+            }
+        }
+        
+        document.getElementById('studentEmailPrefix')?.addEventListener('input', updateUniversityEmail);
+        document.getElementById('studentUniversity')?.addEventListener('change', updateUniversityEmail);
         
         document.getElementById('studentBio')?.addEventListener('input', function() {
             document.getElementById('bioCounter').innerText = this.value.length + '/100';
@@ -519,7 +606,9 @@
             event.preventDefault();
             
             const name = document.getElementById('studentName').value;
-            const email = document.getElementById('studentEmail').value;
+            const universityCode = document.getElementById('studentUniversity').value;
+            const emailPrefix = document.getElementById('studentEmailPrefix').value;
+            const fullEmail = emailPrefix + universities[universityCode].domain;
             const bio = document.getElementById('studentBio').value;
             const gender = document.getElementById('studentGender').value;
             const phone = document.getElementById('studentPhone').value;
@@ -533,7 +622,9 @@
             currentStudent = {
                 id: Date.now(),
                 name,
-                email,
+                universityCode,
+                universityName: universities[universityCode].name,
+                email: fullEmail,
                 bio,
                 gender,
                 phone,
@@ -544,13 +635,13 @@
             
             let options = ['بيع أدوات', 'شراء أدوات'];
             
-            // اضافة خيار المعالج فقط للسنة الرابعة والخامسة
             if (year === '4' || year === '5') {
                 options.unshift('معالج (تقديم خدمات)');
             }
             
             const warningMsg = year < 4 ? '<div class="warning">ملاحظة: يمكنك تقديم خدمات المعالج من السنة الرابعة فما فوق</div>' : '';
             document.getElementById('warningMessage').innerHTML = warningMsg;
+            document.getElementById('studentUniversityBadge').innerText = currentStudent.universityName;
             
             const dashboardHTML = options.map(option => `
                 <div class="option-card">
@@ -579,6 +670,7 @@
             if (!currentStudent) return;
             
             document.getElementById('therapistName').innerText = currentStudent.name;
+            document.getElementById('therapistUniversityBadge').innerText = currentStudent.universityName;
             document.getElementById('therapistBio').innerText = currentStudent.bio;
             document.getElementById('therapistGenderBadge').innerText = currentStudent.gender;
             
@@ -591,12 +683,7 @@
         function showToolNameInput() {
             const year = document.getElementById('toolYear').value;
             const customGroup = document.getElementById('customToolNameGroup');
-            
-            if (year === 'متفرقة') {
-                customGroup.style.display = 'block';
-            } else {
-                customGroup.style.display = 'none';
-            }
+            customGroup.style.display = year === 'متفرقة' ? 'block' : 'none';
         }
         
         function addTool(event) {
@@ -610,7 +697,6 @@
             let toolName = document.getElementById('toolName').value;
             const year = document.getElementById('toolYear').value;
             
-            // إذا كانت متفرقة، استخدم الاسم المكتوب
             if (year === 'متفرقة') {
                 const customName = document.getElementById('customToolName').value;
                 if (!customName) {
@@ -627,11 +713,12 @@
                 year: year,
                 description: document.getElementById('toolDesc').value,
                 seller: currentStudent.name,
+                sellerUniversityCode: currentStudent.universityCode,
+                sellerUniversityName: currentStudent.universityName,
                 sellerGender: currentStudent.gender,
                 sellerPhone: currentStudent.phone,
                 rating: 0,
-                reviews: 0,
-                hasImage: true
+                reviews: 0
             };
             
             allTools.push(tool);
@@ -645,37 +732,28 @@
             const toolsList = document.getElementById('toolsList');
             const myTools = allTools.filter(t => t.seller === currentStudent.name);
             
-            if (myTools.length === 0) {
-                toolsList.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">لم تضف أدوات حتى الآن</p>';
-                return;
-            }
-            
-            toolsList.innerHTML = myTools.map(tool => `
-                <div class="item-card">
-                    <div class="item-image">🔧</div>
-                    <div class="item-info">
-                        <h4>${tool.name}</h4>
-                        <div class="item-price">${tool.price} د.أ</div>
-                        <p style="font-size: 0.85em; margin-bottom: 5px;">النوع: ${tool.year}</p>
-                        ${tool.description ? `<p style="font-size: 0.85em; margin-bottom: 10px;">${tool.description}</p>` : ''}
-                        <div class="stars">⭐ ${tool.reviews > 0 ? (tool.rating/tool.reviews).toFixed(1) : 'لم يتم تقييمها'}</div>
-                        <button class="btn contact-btn" onclick="contactSeller('${tool.sellerPhone}')">اتصل</button>
+            toolsList.innerHTML = myTools.length === 0 
+                ? '<p style="grid-column: 1/-1; text-align: center;">لم تضف أدوات حتى الآن</p>'
+                : myTools.map(tool => `
+                    <div class="item-card">
+                        <div class="item-image">🔧</div>
+                        <div class="item-info">
+                            <h4>${tool.name}</h4>
+                            <div class="university-badge">${tool.sellerUniversityName}</div>
+                            <div class="item-price">${tool.price} د.أ</div>
+                            <p style="font-size: 0.85em; margin-bottom: 5px;">النوع: ${tool.year}</p>
+                            ${tool.description ? `<p style="font-size: 0.85em; margin-bottom: 10px;">${tool.description}</p>` : ''}
+                            <div class="stars">⭐ ${tool.reviews > 0 ? (tool.rating/tool.reviews).toFixed(1) : 'لم يتم تقييمها'}</div>
+                            <button class="btn contact-btn" onclick="contactSeller('${tool.sellerPhone}')">اتصل</button>
+                        </div>
                     </div>
-                </div>
-            `).join('');
+                `).join('');
         }
         
         function handleToolTypeChange() {
             const type = document.getElementById('toolTypeFilter').value;
             const customSearchGroup = document.getElementById('customSearchGroup');
-            
-            if (type === 'متفرقة') {
-                customSearchGroup.style.display = 'block';
-            } else {
-                customSearchGroup.style.display = 'none';
-                document.getElementById('customToolSearch').value = '';
-            }
-            
+            customSearchGroup.style.display = type === 'متفرقة' ? 'block' : 'none';
             filterTools();
         }
         
@@ -684,45 +762,37 @@
         }
         
         function filterTools() {
+            const universityFilter = document.getElementById('buyUniversityFilter').value;
             const typeFilter = document.getElementById('toolTypeFilter').value;
-            const customSearch = document.getElementById('customToolSearch').value.toLowerCase();
+            const customSearch = document.getElementById('customToolSearch')?.value.toLowerCase() || '';
             const genderFilter = document.getElementById('buyGenderFilter').value;
             
             let filtered = allTools;
             
-            if (typeFilter) {
-                filtered = filtered.filter(t => t.year === typeFilter);
-            }
-            
-            if (typeFilter === 'متفرقة' && customSearch) {
-                filtered = filtered.filter(t => t.name.toLowerCase().includes(customSearch));
-            }
-            
-            if (genderFilter) {
-                filtered = filtered.filter(t => t.sellerGender === genderFilter);
-            }
+            if (universityFilter) filtered = filtered.filter(t => t.sellerUniversityCode === universityFilter);
+            if (typeFilter) filtered = filtered.filter(t => t.year === typeFilter);
+            if (typeFilter === 'متفرقة' && customSearch) filtered = filtered.filter(t => t.name.toLowerCase().includes(customSearch));
+            if (genderFilter) filtered = filtered.filter(t => t.sellerGender === genderFilter);
             
             const toolsList = document.getElementById('filteredToolsList');
             
-            if (filtered.length === 0) {
-                toolsList.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">لا توجد أدوات مطابقة</p>';
-                return;
-            }
-            
-            toolsList.innerHTML = filtered.map(tool => `
-                <div class="item-card">
-                    <div class="item-image">🔧</div>
-                    <div class="item-info">
-                        <h4>${tool.name}</h4>
-                        <p style="font-size: 0.85em;">من: <strong>${tool.seller}</strong> (${tool.sellerGender})</p>
-                        <div class="item-price">${tool.price} د.أ</div>
-                        <p style="font-size: 0.85em; margin-bottom: 10px;">النوع: ${tool.year}</p>
-                        ${tool.description ? `<p style="font-size: 0.85em; margin-bottom: 10px;">${tool.description}</p>` : ''}
-                        <div class="stars">⭐ ${tool.reviews > 0 ? (tool.rating/tool.reviews).toFixed(1) : 'لم يتم تقييمها'}</div>
-                        <button class="btn contact-btn" onclick="contactSeller('${tool.sellerPhone}')">اتصل بـ ${tool.seller}</button>
+            toolsList.innerHTML = filtered.length === 0
+                ? '<p style="grid-column: 1/-1; text-align: center;">لا توجد أدوات مطابقة</p>'
+                : filtered.map(tool => `
+                    <div class="item-card">
+                        <div class="item-image">🔧</div>
+                        <div class="item-info">
+                            <h4>${tool.name}</h4>
+                            <p style="font-size: 0.85em;">من: <strong>${tool.seller}</strong></p>
+                            <div class="university-badge">${tool.sellerUniversityName}</div>
+                            <div class="item-price">${tool.price} د.أ</div>
+                            <p style="font-size: 0.85em; margin-bottom: 10px;">النوع: ${tool.year}</p>
+                            ${tool.description ? `<p style="font-size: 0.85em; margin-bottom: 10px;">${tool.description}</p>` : ''}
+                            <div class="stars">⭐ ${tool.reviews > 0 ? (tool.rating/tool.reviews).toFixed(1) : 'لم يتم تقييمها'}</div>
+                            <button class="btn contact-btn" onclick="contactSeller('${tool.sellerPhone}')">اتصل</button>
+                        </div>
                     </div>
-                </div>
-            `).join('');
+                `).join('');
         }
         
         function registerPatient(event) {
@@ -732,12 +802,13 @@
                 id: Date.now(),
                 name: document.getElementById('patientName').value || 'مريض',
                 gender: document.getElementById('patientGender').value,
+                universityCode: document.getElementById('patientUniversity').value,
+                universityName: universities[document.getElementById('patientUniversity').value].name,
                 email: document.getElementById('patientEmail').value,
                 phone: document.getElementById('patientPhone').value,
                 description: document.getElementById('patientDescription').value,
                 commitment: document.getElementById('patientCommitment').value,
                 therapistGenderPreference: document.getElementById('therapistGenderPreference').value,
-                hasImage: true,
                 rating: 0,
                 reviews: 0
             };
